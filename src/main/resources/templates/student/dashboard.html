@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="logo" style="justify-content: center;">
+                <span class="brand-fashion" style="color: white;">F</span>
+                <span class="brand-hub">H</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/student/dashboard" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/fashion"><i class="fas fa-search"></i> Find Courses</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="content-header">
+                <div>
+                    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem;" th:text="'Hello, ' + ${user.name}">Hello, Student</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Welcome back to your learning hub.</p>
+                </div>
+                <div style="width: 45px; height: 45px; background: var(--primary-gradient); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 800; font-size: 1.1rem;" th:text="${#strings.substring(user.name,0,1)}">S</div>
+            </header>
+
+            <section style="margin-bottom: 3rem;">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">My Enrollments</h2>
+                <div class="course-grid">
+                    <div th:each="enrollment : ${enrollments}" class="course-card">
+                        <div class="course-img">🎓</div>
+                        <div class="course-body">
+                            <span class="course-category" th:text="${enrollment.course.category}">Category</span>
+                            <h3 th:text="${enrollment.course.name}">Course Name</h3>
+                            <p style="font-size: 0.82rem; color: var(--text-muted);">Enrolled on <span th:text="${#temporals.format(enrollment.enrollmentDate, 'dd MMM yyyy')}">Date</span></p>
+                            <div class="course-footer">
+                                <a th:href="@{/student/learning/{id}(id=${enrollment.course.id})}" class="btn-primary" style="width: 100%; text-align: center;">Continue Learning</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(enrollments)}" style="grid-column: 1 / -1; background: white; padding: 4rem; text-align: center; border-radius: 16px; border: 2px dashed var(--border);">
+                        <i class="fas fa-book-open" style="font-size: 2.5rem; color: var(--border); margin-bottom: 1rem; display: block;"></i>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">You haven't enrolled in any courses yet.</p>
+                        <a href="/fashion" class="btn-primary" style="padding: 0.8rem 2rem;">Explore Programs</a>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">Recommended Programs</h2>
+                <div class="course-grid">
+                    <div th:each="course : ${availableCourses}" class="course-card">
+                        <div class="course-body">
+                            <span class="course-category" th:text="${course.category}">Cat</span>
+                            <h3 style="font-size: 1.1rem;" th:text="${course.name}">Course</h3>
+                            <div class="course-footer">
+                                <span class="course-price" th:text="'₹' + ${course.fees}">₹0</span>
+                                <form th:action="@{/student/enroll/{id}(id=${course.id})}" method="post">
+                                    <button type="submit" class="btn-primary" style="font-size: 0.78rem;">Quick Enroll</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>

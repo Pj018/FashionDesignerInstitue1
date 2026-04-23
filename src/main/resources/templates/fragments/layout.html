@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="header-links">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+
+<body>
+
+    <nav th:fragment="navbar" class="navbar-wrapper">
+        <div class="nav-container">
+            <!-- Left Side: Logo -->
+            <a href="/" class="logo">
+                <i class="fas fa-hanger" style="margin-right: 10px; color: var(--primary);"></i>
+                <span class="brand-fashion">FASHION</span>
+                <span class="brand-hub">HUB</span>
+            </a>
+
+
+            <!-- Center Menu: Main Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">Home</a>
+                </li>
+
+                <!-- Programs Dropdown -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Programs <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="/programs/ug" class="dropdown-link">Undergraduate (UG)</a>
+                        <a href="/programs/pg" class="dropdown-link">Postgraduate (PG)</a>
+                        <a href="/programs/diploma" class="dropdown-link">Diploma Programs</a>
+                    </div>
+                </li>
+
+                <!-- Courses Dropdown -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Courses <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="/fashion" class="dropdown-link">Fashion Design</a>
+                        <a href="/jewellery" class="dropdown-link">Jewellery Design</a>
+                        <a href="/animation" class="dropdown-link">Animation & VFX</a>
+                        <a href="/interior" class="dropdown-link">Interior Design</a>
+                    </div>
+                </li>
+
+                <!-- Portfolio Dropdown -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Portfolio <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="/portfolio/student" class="dropdown-link">Student Portfolio</a>
+                        <a href="/portfolio/top-designers" class="dropdown-link">Top Designers Work</a>
+                        <a href="/portfolio/final-year" class="dropdown-link">Final Year Projects</a>
+                        <a href="/portfolio/fashion-collections" class="dropdown-link">Fashion Collections</a>
+                    </div>
+                </li>
+
+                <!-- Showcase Dropdown -->
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Showcase <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="/showcase/fashion-shows" class="dropdown-link">Fashion Shows</a>
+                        <a href="/showcase/jewellery-exhibitions" class="dropdown-link">Jewellery Exhibitions</a>
+                        <a href="/showcase/animation-projects" class="dropdown-link">Animation Projects</a>
+                        <a href="/showcase/interior-gallery" class="dropdown-link">Interior Design Gallery</a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/student-life" class="nav-link">Student Life</a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="/about" class="nav-link">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Right Side: Actions -->
+            <div class="nav-actions">
+                <div sec:authorize="isAnonymous()">
+                    <a href="/login" class="login-link">Login</a>
+                    <a href="/register" class="apply-btn">Apply Now</a>
+                </div>
+                <div sec:authorize="isAuthenticated()" class="auth-box">
+                    <a href="/default" class="login-link"><i class="fas fa-user-circle"></i> Dashboard</a>
+                    <a href="/logout" class="login-link" style="margin-left: 1rem;"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <footer th:fragment="footer" class="premium-footer" style="background: var(--dark); color: white; padding: 6rem 5% 2rem; margin-top: 5rem;">
+        <div class="footer-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4rem; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem;">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <span class="brand-fashion" style="color: white; font-size: 1.8rem;">FASHION</span>
+                    <span class="brand-hub" style="font-size: 1.8rem;">HUB</span>
+                </a>
+                <p style="margin-top: 1.5rem; opacity: 0.6; line-height: 1.6; font-size: 0.9rem;">Empowering the next generation of visionary designers through world-class pedagogy and industry-integrated learning since 1998.</p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <a href="#" style="color: white; font-size: 1.2rem; opacity: 0.7; transition: 0.3s;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: white; font-size: 1.2rem; opacity: 0.7; transition: 0.3s;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" style="color: white; font-size: 1.2rem; opacity: 0.7; transition: 0.3s;"><i class="fab fa-behance"></i></a>
+                    <a href="#" style="color: white; font-size: 1.2rem; opacity: 0.7; transition: 0.3s;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 800; margin-bottom: 2rem; letter-spacing: 1px; font-size: 0.9rem; text-transform: uppercase;">EXPLORE</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="/programs/ug" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Undergraduate Programs</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/programs/pg" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Postgraduate Studies</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/portfolio/student" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Student Portfolio</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/showcase/fashion-shows" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Annual Design Showcase</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 800; margin-bottom: 2rem; letter-spacing: 1px; font-size: 0.9rem; text-transform: uppercase;">HELPFUL LINKS</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="/about" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">About the Institute</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/student-life" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Student Life & Campus</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/contact" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Admission Enquiries</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="/login" style="color: white; opacity: 0.6; text-decoration: none; font-size: 0.9rem; transition: 0.3s;">Student Portal Login</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4 style="font-family: 'Montserrat', sans-serif; font-weight: 800; margin-bottom: 2rem; letter-spacing: 1px; font-size: 0.9rem; text-transform: uppercase;">CONTACT US</h4>
+                <p style="opacity: 0.6; font-size: 0.9rem; margin-bottom: 1rem;"><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> JD Global Tower, MG Road, Bangalore</p>
+                <p style="opacity: 0.6; font-size: 0.9rem; margin-bottom: 1rem;"><i class="fas fa-phone" style="margin-right: 10px;"></i> +91 1800 200 123</p>
+                <p style="opacity: 0.6; font-size: 0.9rem; margin-bottom: 1rem;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> admissions@fashionhub.edu</p>
+                <a href="/register" class="btn-primary" style="margin-top: 1.5rem; width: 100%; text-align: center;">Apply Online Now</a>
+            </div>
+        </div>
+        <div class="footer-bottom" style="text-align: center; padding-top: 2rem; opacity: 0.4; font-size: 0.8rem;">
+            <p>&copy; 2026 FashionHub Institute of Design. All Rights Reserved. • <a href="#" style="color: white; text-decoration: none;">Privacy Policy</a> • <a href="#" style="color: white; text-decoration: none;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

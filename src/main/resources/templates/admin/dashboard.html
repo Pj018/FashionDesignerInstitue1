@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Command Center | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar" style="background: #000;">
+            <div class="logo" style="justify-content: center;">
+                <span class="brand-fashion" style="color: white;">F</span>
+                <span class="brand-hub">H</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/admin/dashboard" class="active"><i class="fas fa-shield-alt"></i> Management</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="content-header">
+                <div>
+                    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem;">System Overview</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Manage users, instructors, and programs.</p>
+                </div>
+            </header>
+
+            <!-- Stat Cards -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem;">
+                <div style="background: white; padding: 1.8rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Total Users</p>
+                    <h3 style="font-size: 2.2rem; margin-top: 0.3rem; font-family: 'Montserrat', sans-serif;" th:text="${users.size()}">0</h3>
+                </div>
+                <div style="background: white; padding: 1.8rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Total Programs</p>
+                    <h3 style="font-size: 2.2rem; margin-top: 0.3rem; font-family: 'Montserrat', sans-serif;" th:text="${courses.size()}">0</h3>
+                </div>
+                <div style="background: white; padding: 1.8rem; border-radius: 16px; border: 1px solid var(--border);">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">System Status</p>
+                    <h3 style="font-size: 2.2rem; margin-top: 0.3rem; color: #22C55E; font-family: 'Montserrat', sans-serif;">LIVE</h3>
+                </div>
+            </div>
+
+            <!-- User Table -->
+            <section style="margin-bottom: 3rem;">
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">User Management</h2>
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user : ${users}">
+                            <td style="font-weight: 600;" th:text="${user.name}">John</td>
+                            <td th:text="${user.email}">john@mail.com</td>
+                            <td>
+                                <span th:if="${user.role == 'ROLE_ADMIN'}" style="background: #000; color: white; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700;">ADMIN</span>
+                                <span th:if="${user.role == 'ROLE_INSTRUCTOR'}" style="background: var(--primary); color: white; padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700;">INSTRUCTOR</span>
+                                <span th:if="${user.role == 'ROLE_USER'}" style="background: var(--gray-bg); color: var(--text-main); padding: 0.2rem 0.7rem; border-radius: 50px; font-size: 0.7rem; font-weight: 700;">STUDENT</span>
+                            </td>
+                            <td>
+                                <a th:if="${user.role != 'ROLE_ADMIN'}" th:href="@{/admin/user/delete/{id}(id=${user.id})}" style="color: #EF4444;"><i class="fas fa-trash-alt"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Course Table -->
+            <section>
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">Program Auditing</h2>
+                <table class="premium-table">
+                    <thead>
+                        <tr>
+                            <th>Program</th>
+                            <th>Mentor</th>
+                            <th>Price</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${courses}">
+                            <td style="font-weight: 600;" th:text="${course.name}">Program</td>
+                            <td th:text="${course.instructor.name}">Mentor</td>
+                            <td th:text="'₹' + ${course.fees}">₹0</td>
+                            <td>
+                                <a th:href="@{/admin/course/delete/{id}(id=${course.id})}" style="color: #EF4444;"><i class="fas fa-ban"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>

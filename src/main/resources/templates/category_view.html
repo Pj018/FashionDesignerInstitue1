@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${title} + ' | FashionHub'">Program | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <section class="section-padding" style="margin-top: var(--nav-height);">
+        <h2 class="section-title" th:text="${title}">Program Details</h2>
+        
+        <div class="course-grid">
+            <div th:each="course : ${courses}" class="course-card">
+                <div class="course-img" th:style="'background-image: url(' + (${course.imageUrl != null and !course.imageUrl.isEmpty() ? course.imageUrl : '/images/fashion.png'}) + ')'"></div>
+
+                <div class="course-body">
+                    <span class="course-category" th:text="${course.category + ' Academy'}">Category</span>
+                    <h3 th:text="${course.name}">Course Title</h3>
+                    <p th:text="${course.description}">Description...</p>
+                    <div class="course-footer">
+                        <span class="course-price" th:text="${course.duration}">Duration</span>
+                        <a th:href="@{/course/{id}(id=${course.id})}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div th:if="${#lists.isEmpty(courses)}" style="grid-column: 1 / -1; text-align: center; padding: 5rem; background: white; border-radius: 16px; border: 2px dashed var(--border);">
+                <i class="fas fa-search" style="font-size: 2.5rem; color: var(--border); margin-bottom: 1rem; display: block;"></i>
+                <p style="color: var(--text-muted); font-size: 1rem;">No programs found. Try a different search.</p>
+            </div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

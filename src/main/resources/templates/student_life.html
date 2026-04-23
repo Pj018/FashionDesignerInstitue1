@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Life | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+    <style>
+        .life-hero {
+            padding: 8rem 10% 4rem;
+            text-align: center;
+            background: #fff;
+            margin-top: var(--nav-height);
+        }
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 4rem 10%;
+        }
+        .culture-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: 0.3s;
+        }
+        .culture-card:hover { transform: translateY(-10px); }
+        .culture-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .campus-video {
+            width: 100%;
+            height: 500px;
+            background: #000 url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80') center/cover;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+    </style>
+</head>
+<body style="background: var(--gray-bg);">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <section class="life-hero">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3rem; margin-bottom: 1rem;">Life Beyond the <span class="highlight">Studio</span></h1>
+        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.8;">At FashionHub, education is more than just classes. It's about a community of creative thinkers, industry events, and vibrant campus culture.</p>
+    </section>
+
+    <div style="width: 80%; margin: 0 auto 4rem; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow-lg); height: 500px; position: relative; background: #eee;">
+        <img src="/images/fashion.png" 
+             style="width: 100%; height: 100%; object-fit: cover;" 
+             alt="Vibrant Campus Life">
+        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%); display: flex; align-items: flex-end; padding: 4rem;">
+            <div>
+                <h2 style="color: white; font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Campus Culture</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px;">Where creativity meets collaboration in every corner of our studios.</p>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="culture-grid">
+        <div class="culture-card">
+            <i class="fas fa-palette"></i>
+            <h3 style="margin-bottom: 1rem;">Creative Clubs</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">From photography to sustainable design, join clubs that resonate with your passion.</p>
+        </div>
+        <div class="culture-card">
+            <i class="fas fa-bolt"></i>
+            <h3 style="margin-bottom: 1rem;">Design Jams</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Participate in 24-hour design marathons and hackathons hosted by industry mentors.</p>
+        </div>
+        <div class="culture-card">
+            <i class="fas fa-globe"></i>
+            <h3 style="margin-bottom: 1rem;">Annual Fashion Show</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">The iconic "FashionHub Showcase" where students present their final year collections.</p>
+        </div>
+    </div>
+
+    <section class="section-padding" style="padding-top: 0;">
+        <h2 class="section-title">Campus Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1523240715632-6784ef2dd05e?auto=format&fit=crop&q=80')"></div>
+        </div>
+    </section>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

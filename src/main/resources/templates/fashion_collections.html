@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Exhibition Gallery | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+    <style>
+        .gallery-header { padding: 12rem 5% 4rem; text-align: center; }
+        .gallery-masonry { columns: 3 300px; column-gap: 2rem; padding: 0 5% 8rem; }
+        .gallery-item { break-inside: avoid; margin-bottom: 2rem; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); cursor: pointer; transition: 0.3s; }
+        .gallery-item:hover { transform: scale(1.03); }
+        .gallery-item img { width: 100%; display: block; }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <header class="gallery-header">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3rem; font-weight: 800;">Creative <span class="highlight">Exhibition</span></h1>
+        <p style="color: var(--text-muted); margin-top: 1rem;">A curated selection of our finest design showcases and exhibitions.</p>
+    </header>
+
+    <div class="gallery-masonry">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80" alt="Fashion Collection Showcase"></div>
+
+
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80"></div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>FashionHub | Premium Design Institute</title>
+    <meta name="description" content="India's leading institute for Fashion, Jewellery, Animation and Interior Design. Apply now for 2026 admissions.">
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <!-- ═══════════ SEARCH STRIP ═══════════ -->
+    <div class="search-strip">
+        <div class="search-container">
+            <form th:action="@{/search}" method="get" class="integrated-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" name="query" placeholder="What would you like to learn today? (e.g. Fashion, VFX...)" required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════ HERO CAROUSEL ═══════════ -->
+    <section class="hero-carousel" style="margin-top: 0;">
+        <div class="carousel-inner">
+            <!-- Slide 1: Fashion -->
+            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80')">
+                <div class="carousel-content">
+                    <h1>Master the <span>Art of Fashion</span></h1>
+                    <p>India's premier destination for high-end couture and garment design.</p>
+                    <div class="hero-btns" style="justify-content: center;">
+                        <a href="/programs/ug" class="btn-hero-primary">View Programs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Jewellery -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80')">
+                <div class="carousel-content">
+                    <h1>Craft <span>Eternal Beauty</span></h1>
+                    <p>Intricate gemstone setting and 3D rendering. Design the future of jewellery.</p>
+                    <div class="hero-btns" style="justify-content: center;">
+                        <a href="/programs/ug" class="btn-hero-primary">View Programs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Animation -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80')">
+                <div class="carousel-content">
+                    <h1>Bring <span>Stories to Life</span></h1>
+                    <p>Dive into CGI and visual effects for international cinema. Master Digital Arts.</p>
+                    <div class="hero-btns" style="justify-content: center;">
+                        <a href="/programs/ug" class="btn-hero-primary">View Programs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Interior -->
+            <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80')">
+                <div class="carousel-content">
+                    <h1>Design <span>Perfect Spaces</span></h1>
+                    <p>Create stunning environments. Redefine modern architecture and interior decor.</p>
+                    <div class="hero-btns" style="justify-content: center;">
+                        <a href="/programs/ug" class="btn-hero-primary">View Programs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Buttons -->
+        <div class="carousel-btn btn-prev"><i class="fas fa-chevron-left"></i></div>
+        <div class="carousel-btn btn-next"><i class="fas fa-chevron-right"></i></div>
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <div class="indicator active" data-slide="0"></div>
+            <div class="indicator" data-slide="1"></div>
+            <div class="indicator" data-slide="2"></div>
+            <div class="indicator" data-slide="3"></div>
+        </div>
+    </section>
+
+    <!-- Script for Carousel -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.indicator');
+            const nextBtn = document.querySelector('.btn-next');
+            const prevBtn = document.querySelector('.btn-prev');
+            let current = 0;
+            let timer;
+
+            function showSlide(index) {
+                items.forEach(i => i.classList.remove('active'));
+                indicators.forEach(i => i.classList.remove('active'));
+                
+                if(index >= items.length) current = 0;
+                else if(index < 0) current = items.length - 1;
+                else current = index;
+
+                items[current].classList.add('active');
+                indicators[current].classList.add('active');
+                resetTimer();
+            }
+
+            function nextSlide() { showSlide(current + 1); }
+            function prevSlide() { showSlide(current - 1); }
+
+            function resetTimer() {
+                clearInterval(timer);
+                timer = setInterval(nextSlide, 6000);
+            }
+
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            indicators.forEach((ind, i) => {
+                ind.addEventListener('click', () => showSlide(i));
+            });
+
+            resetTimer();
+        });
+    </script>
+
+
+
+    <!-- ═══════════ TRUST BADGES ═══════════ -->
+    <section class="trust-grid">
+        <div class="trust-item">
+            <i class="fas fa-award"></i>
+            <h4>Top Rated</h4>
+            <p>#1 Creative Institute</p>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-user-graduate"></i>
+            <h4>50k+ Alumni</h4>
+            <p>Working globally</p>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-handshake"></i>
+            <h4>100% Placement</h4>
+            <p>Support till you land</p>
+        </div>
+        <div class="trust-item">
+            <i class="fas fa-laptop-code"></i>
+            <h4>Modern Labs</h4>
+            <p>Adobe Approved Centers</p>
+        </div>
+    </section>
+
+    <!-- ═══════════ PROGRAM CARDS ═══════════ -->
+    <section id="categories" class="section-padding">
+        <h2 class="section-title">Our Program</h2>
+
+        <div class="course-grid">
+            
+            <!-- Fashion Card -->
+            <div th:if="${not #lists.isEmpty(fashionCourses)}" class="course-card">
+                <div class="course-img" th:style="'background-image: url(' + (${fashionCourses[0].imageUrl != null and !fashionCourses[0].imageUrl.isEmpty() ? fashionCourses[0].imageUrl : '/images/fashion.png'}) + ')'"></div>
+
+                <div class="course-body">
+                    <span class="course-category">Fashion Academy</span>
+                    <h3 th:text="${fashionCourses[0].name}">Fashion Design</h3>
+                    <p th:text="${fashionCourses[0].description}">Master the art of high-end couture.</p>
+                    <div class="course-footer">
+                        <span class="course-price" th:text="${fashionCourses[0].duration}">3 Years</span>
+                        <a th:href="@{/course/{id}(id=${fashionCourses[0].id})}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jewellery Card -->
+            <div th:if="${not #lists.isEmpty(jewelleryCourses)}" class="course-card">
+                <div class="course-img" th:style="'background-image: url(' + (${jewelleryCourses[0].imageUrl != null and !jewelleryCourses[0].imageUrl.isEmpty() ? jewelleryCourses[0].imageUrl : '/images/jewellery.png'}) + ')'"></div>
+
+                <div class="course-body">
+                    <span class="course-category">Jewellery Academy</span>
+                    <h3 th:text="${jewelleryCourses[0].name}">Jewellery Design</h3>
+                    <p th:text="${jewelleryCourses[0].description}">Learn gemstone setting and 3D rendering.</p>
+                    <div class="course-footer">
+                        <span class="course-price" th:text="${jewelleryCourses[0].duration}">1 Year</span>
+                        <a th:href="@{/course/{id}(id=${jewelleryCourses[0].id})}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animation Card -->
+            <div th:if="${not #lists.isEmpty(animationCourses)}" class="course-card">
+                <div class="course-img" th:style="'background-image: url(' + (${animationCourses[0].imageUrl != null and !animationCourses[0].imageUrl.isEmpty() ? animationCourses[0].imageUrl : '/images/animation.png'}) + ')'"></div>
+
+                <div class="course-body">
+                    <span class="course-category">Digital Academy</span>
+                    <h3 th:text="${animationCourses[0].name}">Animation & VFX</h3>
+                    <p th:text="${animationCourses[0].description}">Dive into the world of CGI and modeling.</p>
+                    <div class="course-footer">
+                        <span class="course-price" th:text="${animationCourses[0].duration}">2 Years</span>
+                        <a th:href="@{/course/{id}(id=${animationCourses[0].id})}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interior Card -->
+            <div th:if="${not #lists.isEmpty(interiorCourses)}" class="course-card">
+                <div class="course-img" th:style="'background-image: url(' + (${interiorCourses[0].imageUrl != null and !interiorCourses[0].imageUrl.isEmpty() ? interiorCourses[0].imageUrl : '/images/interior.png'}) + ')'"></div>
+
+                <div class="course-body">
+                    <span class="course-category">Design Academy</span>
+                    <h3 th:text="${interiorCourses[0].name}">Interior Design</h3>
+                    <p th:text="${interiorCourses[0].description}">Create stunning living spaces.</p>
+                    <div class="course-footer">
+                        <span class="course-price" th:text="${interiorCourses[0].duration}">3 Years</span>
+                        <a th:href="@{/course/{id}(id=${interiorCourses[0].id})}" class="btn-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════ CAMPUS GALLERY ═══════════ -->
+    <section class="section-padding" style="background: white;">
+        <h2 class="section-title">Life at Campus</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('/images/fashion.png')"></div>
+            <div class="gallery-item" style="background-image: url('/images/jewellery.png')"></div>
+            <div class="gallery-item" style="background-image: url('/images/animation.png')"></div>
+            <div class="gallery-item" style="background-image: url('/images/interior.png')"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TESTIMONIALS ═══════════ -->
+    <section class="testimonial-section">
+        <h2 class="section-title">Success Stories</h2>
+        <div class="testimonial-quote">
+            "FashionHub changed my life. The industry exposure and the guidance from faculty in the Fashion department paved the way for my label."
+        </div>
+        <div class="testimonial-author">— SNEHA KAPOOR, ALUMNI 2024</div>
+    </section>
+
+    <!-- ═══════════ FLOATING ACTIONS ═══════════ -->
+    <div class="floating-actions">
+        <a href="https://wa.me/911234567890" class="action-btn whatsapp" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

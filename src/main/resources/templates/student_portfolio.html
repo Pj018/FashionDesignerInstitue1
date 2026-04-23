@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Portfolios | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+    <style>
+        .portfolio-header {
+            padding: 12rem 5% 4rem;
+            text-align: center;
+            background: #fff;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            padding: 0 5% 8rem;
+        }
+        .portfolio-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: 0.4s;
+        }
+        .portfolio-card:hover { transform: translateY(-10px); }
+        .portfolio-cover {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .portfolio-info {
+            padding: 2rem;
+        }
+        .student-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .student-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <header class="portfolio-header">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem;">Student <span class="highlight">Excellence</span></h1>
+        <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Exploring the boundaries of design through the lens of our graduating visionary designers.</p>
+    </header>
+
+    <div class="portfolio-grid">
+        <!-- Portfolio 1 -->
+        <div class="portfolio-card">
+            <div class="portfolio-cover" style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80')"></div>
+            <div class="portfolio-info">
+                <span style="color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase;">Fashion Design</span>
+                <h3 style="font-family: 'Montserrat', sans-serif; margin: 0.5rem 0;">Aetheria: Ethereal Couture Collection</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">A conceptual collection exploring the intersection of traditional weaving and futuristic silhouettes.</p>
+                <div class="student-meta">
+                    <div class="student-avatar">AJ</div>
+                    <div>
+                        <p style="font-weight: 700; font-size: 0.9rem;">Ananya Jain</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Final Year UG Student</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio 2 -->
+        <div class="portfolio-card">
+            <div class="portfolio-cover" style="background-image: url('https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80')"></div>
+            <div class="portfolio-info">
+                <span style="color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase;">Jewellery Design</span>
+                <h3 style="font-family: 'Montserrat', sans-serif; margin: 0.5rem 0;">Navaratna reimagined</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Contemporary reinterpretation of classic Indian gemstones in 22k gold and rose-cut diamonds.</p>
+                <div class="student-meta">
+                    <div class="student-avatar">RK</div>
+                    <div>
+                        <p style="font-weight: 700; font-size: 0.9rem;">Rahul Kapoor</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">M.Des Scholar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio 3 -->
+        <div class="portfolio-card">
+            <div class="portfolio-cover" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80')"></div>
+            <div class="portfolio-info">
+                <span style="color: var(--primary); font-weight: 700; font-size: 0.8rem; text-transform: uppercase;">Animation & VFX</span>
+                <h3 style="font-family: 'Montserrat', sans-serif; margin: 0.5rem 0;">Neon Nomad: A Cyberpunk Short</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">A 3-minute short film showcasing advanced fluids simulation and motion capture techniques.</p>
+                <div class="student-meta">
+                    <div class="student-avatar">VS</div>
+                    <div>
+                        <p style="font-weight: 700; font-size: 0.9rem;">Vikram Singh</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Animation Specialization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

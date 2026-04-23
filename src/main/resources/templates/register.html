@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Apply Now | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body style="background: var(--gray-bg);">
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="auth-container">
+        <h2 style="text-align: center; margin-bottom: 0.5rem; font-family: 'Montserrat', sans-serif;">Join the Institute</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Create your account to get started</p>
+        
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" th:field="*{name}" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" th:field="*{email}" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" th:field="*{password}" class="form-control" placeholder="Min 8 characters" required minlength="8">
+            </div>
+            <div class="form-group">
+                <label>I am a</label>
+                <select th:field="*{role}" class="form-control" required>
+                    <option value="ROLE_USER">Student</option>
+                    <option value="ROLE_INSTRUCTOR">Instructor</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; padding: 0.9rem; font-size: 0.95rem; margin-top: 0.5rem;">Create Account</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.88rem;">
+            Already have an account? <a href="/login" style="color: var(--primary); font-weight: 700; text-decoration: none;">Login here</a>
+        </p>
+    </div>
+
+</body>
+</html>

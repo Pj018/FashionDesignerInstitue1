@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Instructor Dashboard | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar" style="background: #1E293B;">
+            <div class="logo" style="justify-content: center;">
+                <span class="brand-fashion" style="color: white;">F</span>
+                <span class="brand-hub">H</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/instructor/dashboard" class="active"><i class="fas fa-chalkboard-teacher"></i> Teaching</a></li>
+                <li><a href="/instructor/course/add"><i class="fas fa-plus-circle"></i> New Course</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="content-header">
+                <div>
+                    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem;" th:text="'Mentor ' + ${instructor.name}">Hello, Mentor</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Manage your curriculum and students.</p>
+                </div>
+                <a href="/instructor/course/add" class="btn-primary" style="padding: 0.8rem 1.5rem;"><i class="fas fa-plus"></i> Create Program</a>
+            </header>
+
+            <div th:if="${param.saved}" style="background: #F0FDF4; color: #16A34A; padding: 0.8rem 1rem; border-radius: 10px; margin-bottom: 1.5rem; font-size: 0.85rem;">
+                ✅ Program saved successfully!
+            </div>
+
+            <section>
+                <h2 style="margin-bottom: 1.5rem; font-size: 1.3rem;">Active Programs</h2>
+                
+                <table class="premium-table" th:if="${!#lists.isEmpty(myCourses)}">
+                    <thead>
+                        <tr>
+                            <th>Program Name</th>
+                            <th>Category</th>
+                            <th>Fees</th>
+                            <th>Students</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="course : ${myCourses}">
+                            <td style="font-weight: 700;" th:text="${course.name}">Name</td>
+                            <td th:text="${course.category}">Category</td>
+                            <td th:text="'₹' + ${course.fees}">₹0</td>
+                            <td th:text="${course.enrollments.size()}">0</td>
+                            <td>
+                                <a th:href="@{/instructor/course/edit/{id}(id=${course.id})}" style="color: var(--primary); margin-right: 0.8rem;"><i class="fas fa-edit"></i></a>
+                                <a th:href="@{/instructor/course/delete/{id}(id=${course.id})}" style="color: #EF4444;"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div th:if="${#lists.isEmpty(myCourses)}" style="background: white; padding: 4rem; text-align: center; border-radius: 16px; border: 2px dashed var(--border);">
+                    <i class="fas fa-folder-open" style="font-size: 2.5rem; color: var(--border); margin-bottom: 1rem; display: block;"></i>
+                    <p style="color: var(--text-muted);">You haven't created any programs yet.</p>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>

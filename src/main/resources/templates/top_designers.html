@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Top Designers Work | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+    <style>
+        .portfolio-header { padding: 12rem 5% 4rem; text-align: center; background: #0F172A; color: white; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; padding: 5rem 5% 8rem; }
+        .designer-card { position: relative; border-radius: 30px; overflow: hidden; height: 600px; background: #f8fafc; }
+        .designer-card img { width: 100%; height: 100%; object-fit: cover; }
+        .designer-overlay { 
+            position: absolute; 
+            inset: 0; 
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-end; 
+            padding: 3rem; 
+            color: white; 
+        }
+        .designer-card h2 { 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 2.2rem; 
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .designer-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+    </style>
+
+</head>
+<body style="background: #fff;">
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <header class="portfolio-header">
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem;">Master <span style="color: var(--accent);">Portfolios</span></h1>
+        <p style="opacity: 0.8; font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Works of our distinguished alumni and world-renowned design masters associated with FashionHub.</p>
+    </header>
+
+    <div class="gallery-grid">
+        <div class="designer-card">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80" alt="Mastery">
+            <div class="designer-overlay">
+                <h2>The Silhouette of Silence</h2>
+                <p>By Maestro Elena Rossi • Global Alumni Award Winner</p>
+            </div>
+        </div>
+        <div class="designer-card">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80" alt="Avant-garde">
+            <div class="designer-overlay">
+                <h2>Urban Nomadism</h2>
+                <p>By Julian Vane • Creative Lead at Zenith Studios</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
