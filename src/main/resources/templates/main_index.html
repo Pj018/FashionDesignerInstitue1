@@ -9,17 +9,6 @@
 
     <div th:replace="~{fragments/layout :: navbar}"></div>
 
-    <!-- ═══════════ SEARCH STRIP ═══════════ -->
-    <div class="search-strip">
-        <div class="search-container">
-            <form th:action="@{/search}" method="get" class="integrated-search">
-                <i class="fas fa-search search-icon"></i>
-                <input type="text" name="query" placeholder="What would you like to learn today? (e.g. Fashion, VFX...)" required>
-                <button type="submit">Search</button>
-            </form>
-        </div>
-    </div>
-
     <!-- ═══════════ HERO CAROUSEL ═══════════ -->
     <section class="hero-carousel" style="margin-top: 0;">
         <div class="carousel-inner">
@@ -150,8 +139,8 @@
     </section>
 
     <!-- ═══════════ PROGRAM CARDS ═══════════ -->
-    <section id="categories" class="section-padding">
-        <h2 class="section-title">Our Program</h2>
+    <section id="categories" class="section-padding reveal">
+        <h2 class="section-title">Discover our top courses</h2>
 
         <div class="course-grid">
             
@@ -162,10 +151,10 @@
                 <div class="course-body">
                     <span class="course-category">Fashion Academy</span>
                     <h3 th:text="${fashionCourses[0].name}">Fashion Design</h3>
-                    <p th:text="${fashionCourses[0].description}">Master the art of high-end couture.</p>
+                    <p th:text="${#strings.length(fashionCourses[0].description) > 120 ? #strings.substring(fashionCourses[0].description, 0, 120) + '...' : fashionCourses[0].description}">Master the art of high-end couture.</p>
                     <div class="course-footer">
                         <span class="course-price" th:text="${fashionCourses[0].duration}">3 Years</span>
-                        <a th:href="@{/course/{id}(id=${fashionCourses[0].id})}" class="btn-primary">View Details</a>
+                        <a th:href="@{/course/{id}(id=${fashionCourses[0].id})}" class="btn-primary" style="padding: 0.8rem 1.2rem; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -177,10 +166,10 @@
                 <div class="course-body">
                     <span class="course-category">Jewellery Academy</span>
                     <h3 th:text="${jewelleryCourses[0].name}">Jewellery Design</h3>
-                    <p th:text="${jewelleryCourses[0].description}">Learn gemstone setting and 3D rendering.</p>
+                    <p th:text="${#strings.length(jewelleryCourses[0].description) > 120 ? #strings.substring(jewelleryCourses[0].description, 0, 120) + '...' : jewelleryCourses[0].description}">Learn gemstone setting and 3D rendering.</p>
                     <div class="course-footer">
                         <span class="course-price" th:text="${jewelleryCourses[0].duration}">1 Year</span>
-                        <a th:href="@{/course/{id}(id=${jewelleryCourses[0].id})}" class="btn-primary">View Details</a>
+                        <a th:href="@{/course/{id}(id=${jewelleryCourses[0].id})}" class="btn-primary" style="padding: 0.8rem 1.2rem; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -192,10 +181,10 @@
                 <div class="course-body">
                     <span class="course-category">Digital Academy</span>
                     <h3 th:text="${animationCourses[0].name}">Animation & VFX</h3>
-                    <p th:text="${animationCourses[0].description}">Dive into the world of CGI and modeling.</p>
+                    <p th:text="${#strings.length(animationCourses[0].description) > 120 ? #strings.substring(animationCourses[0].description, 0, 120) + '...' : animationCourses[0].description}">Dive into the world of CGI and modeling.</p>
                     <div class="course-footer">
                         <span class="course-price" th:text="${animationCourses[0].duration}">2 Years</span>
-                        <a th:href="@{/course/{id}(id=${animationCourses[0].id})}" class="btn-primary">View Details</a>
+                        <a th:href="@{/course/{id}(id=${animationCourses[0].id})}" class="btn-primary" style="padding: 0.8rem 1.2rem; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -207,10 +196,10 @@
                 <div class="course-body">
                     <span class="course-category">Design Academy</span>
                     <h3 th:text="${interiorCourses[0].name}">Interior Design</h3>
-                    <p th:text="${interiorCourses[0].description}">Create stunning living spaces.</p>
+                    <p th:text="${#strings.length(interiorCourses[0].description) > 120 ? #strings.substring(interiorCourses[0].description, 0, 120) + '...' : interiorCourses[0].description}">Create stunning living spaces.</p>
                     <div class="course-footer">
                         <span class="course-price" th:text="${interiorCourses[0].duration}">3 Years</span>
-                        <a th:href="@{/course/{id}(id=${interiorCourses[0].id})}" class="btn-primary">View Details</a>
+                        <a th:href="@{/course/{id}(id=${interiorCourses[0].id})}" class="btn-primary" style="padding: 0.8rem 1.2rem; border-radius: 50%; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -219,23 +208,119 @@
     </section>
 
     <!-- ═══════════ CAMPUS GALLERY ═══════════ -->
-    <section class="section-padding" style="background: white;">
+    <section class="section-padding reveal" style="background: white;">
         <h2 class="section-title">Life at Campus</h2>
         <div class="gallery-grid">
-            <div class="gallery-item" style="background-image: url('/images/fashion.png')"></div>
-            <div class="gallery-item" style="background-image: url('/images/jewellery.png')"></div>
-            <div class="gallery-item" style="background-image: url('/images/animation.png')"></div>
-            <div class="gallery-item" style="background-image: url('/images/interior.png')"></div>
+            <a href="/student-life" class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1525909002-1b05e0c869d8?auto=format&fit=crop&q=80');"></a>
+            <a href="/student-life" class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80');"></a>
+            <a href="/student-life" class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80');"></a>
+            <a href="/student-life" class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80');"></a>
         </div>
     </section>
 
-    <!-- ═══════════ TESTIMONIALS ═══════════ -->
-    <section class="testimonial-section">
+    <!-- ═══════════ SUCCESS STORIES SCROLLER ═══════════ -->
+    <section class="testimonial-section reveal">
         <h2 class="section-title">Success Stories</h2>
-        <div class="testimonial-quote">
-            "FashionHub changed my life. The industry exposure and the guidance from faculty in the Fashion department paved the way for my label."
+        
+        <div class="testimonial-track">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>FashionHub changed my life. The industry exposure and the guidance from faculty in the Fashion department paved the way for my label.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80" class="user-img" alt="Sneha">
+                    <div class="user-meta">
+                        <h4>Sneha Kapoor</h4>
+                        <span>Alumni 2024 • Label Owner</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>The Animation program is world-class. I landed a job at a top VFX studio even before my final semester ended.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80" class="user-img" alt="Rahul">
+                    <div class="user-meta">
+                        <h4>Rahul Sharma</h4>
+                        <span>Alumni 2023 • Senior VFX Artist</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>Studying Interior Design here gave me the confidence to handle large-scale residential projects. The labs are state-of-the-art.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80" class="user-img" alt="Priya">
+                    <div class="user-meta">
+                        <h4>Priya Iyer</h4>
+                        <span>Alumni 2022 • Spatial Designer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>The Jewellery design labs at FashionHub are better than most commercial studios. Truly a hands-on learning experience.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80" class="user-img" alt="Arjun">
+                    <div class="user-meta">
+                        <h4>Arjun Mehta</h4>
+                        <span>Alumni 2021 • Gemology Expert</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repeat for Seamless Loop -->
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>FashionHub changed my life. The industry exposure and the guidance from faculty in the Fashion department paved the way for my label.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80" class="user-img" alt="Sneha">
+                    <div class="user-meta">
+                        <h4>Sneha Kapoor</h4>
+                        <span>Alumni 2024 • Label Owner</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>The Animation program is world-class. I landed a job at a top VFX studio even before my final semester ended.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80" class="user-img" alt="Rahul">
+                    <div class="user-meta">
+                        <h4>Rahul Sharma</h4>
+                        <span>Alumni 2023 • Senior VFX Artist</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>Studying Interior Design here gave me the confidence to handle large-scale residential projects. The labs are state-of-the-art.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80" class="user-img" alt="Priya">
+                    <div class="user-meta">
+                        <h4>Priya Iyer</h4>
+                        <span>Alumni 2022 • Spatial Designer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>The Jewellery design labs at FashionHub are better than most commercial studios. Truly a hands-on learning experience.</p>
+                <div class="testimonial-user">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80" class="user-img" alt="Arjun">
+                    <div class="user-meta">
+                        <h4>Arjun Mehta</h4>
+                        <span>Alumni 2021 • Gemology Expert</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="testimonial-author">— SNEHA KAPOOR, ALUMNI 2024</div>
     </section>
 
     <!-- ═══════════ FLOATING ACTIONS ═══════════ -->

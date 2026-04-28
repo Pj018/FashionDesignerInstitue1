@@ -3,93 +3,152 @@
 <head>
     <title>Manage Program | FashionHub</title>
     <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+    <style>
+        .form-section { background: white; padding: 2rem; border-radius: 20px; margin-bottom: 2rem; box-shadow: var(--shadow); }
+        .form-section h3 { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    </style>
 </head>
-<body style="background: var(--gray-bg);">
+<body style="background: var(--gray-bg); padding-bottom: 5rem;">
 
     <div th:replace="~{fragments/layout :: navbar}"></div>
 
-    <div class="auth-container" style="max-width: 650px;">
-        <h2 style="text-align: center; margin-bottom: 0.5rem; font-family: 'Montserrat', sans-serif;">Program Details</h2>
-        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Fill in the course details below</p>
+    <div class="container" style="max-width: 900px; margin-top: 10rem;">
+        <header style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900;">Program <span class="highlight">Architect</span></h2>
+            <p style="color: var(--text-muted);">Design and manage your professional course curriculum</p>
+        </header>
         
         <form th:action="@{/instructor/course/save}" th:object="${course}" method="post" enctype="multipart/form-data">
             <input type="hidden" th:field="*{id}">
             
-            <div class="form-group">
-                <label>Program Name</label>
-                <input type="text" th:field="*{name}" class="form-control" placeholder="e.g. Advanced Couture Design" required>
-            </div>
-            
-            <div class="form-group">
-                <label>Category</label>
-                <select th:field="*{category}" class="form-control" required>
-                    <option value="Fashion">Fashion Design</option>
-                    <option value="Jewellery">Jewellery Design</option>
-                    <option value="Animation">Animation & VFX</option>
-                    <option value="Interior">Interior Design</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Program Level</label>
-                <select th:field="*{level}" class="form-control" required>
-                    <option value="UG">Undergraduate (UG)</option>
-                    <option value="PG">Postgraduate (PG)</option>
-                    <option value="DIPLOMA">Diploma</option>
-                </select>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 2rem;">
-                <label>Program Image</label>
-                <div id="imagePreview" th:style="${course.imageUrl != null} ? 'width: 100%; height: 200px; background: url(' + ${course.imageUrl} + ') center/cover; border-radius: 12px; margin-bottom: 1rem; border: 2px dashed #e2e8f0;' : 'width: 100%; height: 200px; background: #f8fafc; border-radius: 12px; margin-bottom: 1rem; border: 2px dashed #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8;'">
-                    <span th:if="${course.imageUrl == null}">No Image Selected</span>
+            <!-- Section 1: Visual Identity -->
+            <div class="form-section">
+                <h3><i class="fas fa-image"></i> Visual Identity</h3>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Thumbnail Image</label>
+                        <div id="imagePreview" th:style="${course.imageUrl != null} ? 'width: 100%; height: 200px; background: url(' + ${course.imageUrl} + ') center/cover; border-radius: 12px; margin-bottom: 1rem; border: 2px dashed #e2e8f0;' : 'width: 100%; height: 200px; background: #f8fafc; border-radius: 12px; margin-bottom: 1rem; border: 2px dashed #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8;'">
+                            <span th:if="${course.imageUrl == null}">Select Image</span>
+                        </div>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" onchange="previewFile(this)">
+                        <input type="hidden" th:field="*{imageUrl}">
+                    </div>
+                    <div class="form-group">
+                        <label>Video Intro Link (YouTube/Vimeo)</label>
+                        <input type="url" th:field="*{videoUrl}" class="form-control" placeholder="https://youtube.com/watch?v=...">
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">This video will be displayed in the student dashboard.</p>
+                    </div>
                 </div>
-                <input type="file" name="imageFile" class="form-control" accept="image/*" onchange="previewFile(this)">
-                <small style="color: var(--text-muted);">Recommended: 800x600px. Current image will be kept if empty.</small>
-                <input type="hidden" th:field="*{imageUrl}">
             </div>
 
-            <script>
-                function previewFile(input) {
-                    const preview = document.getElementById('imagePreview');
-                    const file = input.files[0];
-                    const reader = new FileReader();
+            <!-- Section 2: Core Details -->
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Core Details</h3>
+                <div class="form-group">
+                    <label>Program Name</label>
+                    <input type="text" th:field="*{name}" class="form-control" placeholder="e.g. Advanced Couture Design" required>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select th:field="*{category}" class="form-control" required>
+                            <option value="Fashion">Fashion Designing</option>
+                            <option value="Interior">Interior Designing</option>
+                            <option value="Shoe">Shoe Designing</option>
+                            <option value="Jewellery">Jewellery Designing</option>
+                            <option value="Beauty">Beauty and Grooming</option>
+                            <option value="Photography">Photography</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Program Level</label>
+                        <select th:field="*{level}" class="form-control" required>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="DIPLOMA">Diploma</option>
+                            <option value="SHORT_TERM">Short Term Courses</option>
+                        </select>
+                    </div>
+                </div>
 
-                    reader.onloadend = function () {
-                        preview.style.background = `url(${reader.result}) center/cover`;
-                        preview.innerHTML = '';
-                    }
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" th:field="*{duration}" class="form-control" placeholder="e.g. 3 Years / 6 Months" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fees (₹)</label>
+                        <input type="number" th:field="*{fees}" class="form-control" placeholder="180000" required>
+                    </div>
+                </div>
 
-                    if (file) {
-                        reader.readAsDataURL(file);
-                    }
-                }
-            </script>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Eligibility Criteria</label>
+                        <input type="text" th:field="*{eligibility}" class="form-control" placeholder="e.g. 10+2 with 50%">
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Rating (1-5)</label>
+                        <input type="number" step="0.1" th:field="*{rating}" class="form-control" placeholder="4.5">
+                    </div>
+                </div>
+            </div>
 
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <!-- Section 3: Rich Content -->
+            <div class="form-section">
+                <h3><i class="fas fa-file-alt"></i> Detailed Content</h3>
+                
+                <div class="form-group">
+                    <label>About Course (Short Description)</label>
+                    <textarea th:field="*{description}" class="form-control" rows="3" placeholder="A brief summary for cards and lists..."></textarea>
+                </div>
 
                 <div class="form-group">
-                    <label>Duration</label>
-                    <input type="text" th:field="*{duration}" class="form-control" placeholder="e.g. 6 Months" required>
+                    <label>Why Choose This Course?</label>
+                    <textarea th:field="*{whyChoose}" class="form-control" rows="4" placeholder="Unique selling points of this program..."></textarea>
                 </div>
+
                 <div class="form-group">
-                    <label>Fees (₹)</label>
-                    <input type="number" th:field="*{fees}" class="form-control" placeholder="50000" required>
+                    <label>Course Overview</label>
+                    <textarea th:field="*{overview}" class="form-control" rows="4" placeholder="Detailed objective of the program..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Learning Outcomes</label>
+                    <textarea th:field="*{learningOutcomes}" class="form-control" rows="4" placeholder="What will students achieve? (One point per line)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Career Opportunities</label>
+                    <textarea th:field="*{careerOpportunities}" class="form-control" rows="4" placeholder="Potential job roles and industries..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Course Structure (Syllabus)</label>
+                    <textarea th:field="*{syllabus}" class="form-control" rows="6" placeholder="Year-wise or Phase-wise breakdown..."></textarea>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Description</label>
-                <textarea th:field="*{description}" class="form-control" rows="5" placeholder="Course highlights and learning outcomes..."></textarea>
-            </div>
-
-            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                <button type="submit" class="btn-primary" style="flex: 1; padding: 0.9rem;">Save Program</button>
-                <a href="/instructor/dashboard" style="flex: 0.4; padding: 0.9rem; text-align: center; text-decoration: none; background: var(--gray-bg); color: var(--text-main); border: 1.5px solid var(--border); border-radius: 50px; font-weight: 600; font-size: 0.85rem;">Cancel</a>
+            <div style="display: flex; gap: 1.5rem; margin-top: 2rem; position: sticky; bottom: 2rem; background: rgba(255,255,255,0.9); padding: 1.5rem; border-radius: 20px; backdrop-filter: blur(10px); box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.3);">
+                <button type="submit" class="btn-primary" style="flex: 1; padding: 1rem; font-size: 1rem;">Publish Program</button>
+                <a href="/instructor/dashboard" style="flex: 0.3; padding: 1rem; text-align: center; text-decoration: none; background: #f1f5f9; color: #475569; border-radius: 50px; font-weight: 700;">Cancel</a>
             </div>
         </form>
     </div>
+
+    <script>
+        function previewFile(input) {
+            const preview = document.getElementById('imagePreview');
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onloadend = function () {
+                preview.style.background = `url(${reader.result}) center/cover`;
+                preview.innerHTML = '';
+            }
+            if (file) { reader.readAsDataURL(file); }
+        }
+    </script>
 
 </body>
 </html>

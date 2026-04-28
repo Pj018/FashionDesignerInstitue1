@@ -213,6 +213,15 @@ public class MainController {
         return "interior_gallery";
     }
 
+    @GetMapping("/courses/view")
+    public String viewCourseByName(@RequestParam("name") String name) {
+        Course course = courseService.getCourseByName(name);
+        if (course != null) {
+            return "redirect:/course/" + course.getId();
+        }
+        return "redirect:/search?query=" + name;
+    }
+
     @GetMapping("/default")
     public String defaultAfterLogin(Authentication authentication) {
         if (authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"))) {

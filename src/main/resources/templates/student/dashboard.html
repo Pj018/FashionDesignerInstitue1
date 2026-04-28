@@ -17,6 +17,7 @@
             </div>
             <ul class="sidebar-nav">
                 <li><a href="/student/dashboard" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/student/profile"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
                 <li><a href="/fashion"><i class="fas fa-search"></i> Find Courses</a></li>
                 <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
             </ul>
@@ -40,8 +41,11 @@
                             <span class="course-category" th:text="${enrollment.course.category}">Category</span>
                             <h3 th:text="${enrollment.course.name}">Course Name</h3>
                             <p style="font-size: 0.82rem; color: var(--text-muted);">Enrolled on <span th:text="${#temporals.format(enrollment.enrollmentDate, 'dd MMM yyyy')}">Date</span></p>
-                            <div class="course-footer">
-                                <a th:href="@{/student/learning/{id}(id=${enrollment.course.id})}" class="btn-primary" style="width: 100%; text-align: center;">Continue Learning</a>
+                            <div class="course-footer" style="flex-direction: column; gap: 10px;">
+                                <a th:href="@{/course/{id}(id=${enrollment.course.id})}" class="btn-primary" style="width: 100%; text-align: center;">Continue Learning</a>
+                                <a th:if="${enrollment.course.videoUrl != null and !enrollment.course.videoUrl.isEmpty()}" th:href="${enrollment.course.videoUrl}" target="_blank" style="width: 100%; text-align: center; font-size: 0.8rem; padding: 0.6rem; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--primary); background: #f5f3ff; border-radius: 50px; text-decoration: none; font-weight: 700;">
+                                    <i class="fas fa-play-circle"></i> Watch Intro Video
+                                </a>
                             </div>
                         </div>
                     </div>

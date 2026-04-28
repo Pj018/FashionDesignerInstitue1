@@ -37,4 +37,18 @@ public class UserService {
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
     }
+
+    public User updateProfile(User updatedUser) {
+        User existingUser = userRepository.findById(updatedUser.getId()).orElse(null);
+        if (existingUser != null) {
+            existingUser.setName(updatedUser.getName());
+            existingUser.setEmail(updatedUser.getEmail());
+            // Password update is optional
+            if (updatedUser.getPassword() != null && !updatedUser.getPassword().isEmpty()) {
+                existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+            }
+            return userRepository.save(existingUser);
+        }
+        return null;
+    }
 }

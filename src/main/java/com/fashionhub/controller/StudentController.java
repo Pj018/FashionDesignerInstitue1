@@ -55,10 +55,17 @@ public class StudentController {
         return "redirect:/student/dashboard?enrolled";
     }
 
-    @GetMapping("/learning/{id}")
-    public String learningViewer(@PathVariable Long id, Model model) {
-        Course course = courseService.getCourseById(id);
-        model.addAttribute("course", course);
-        return "student/learning_viewer";
+    @GetMapping("/profile")
+    public String profile(Model model, Principal principal) {
+        User user = userService.findByEmail(principal.getName());
+        model.addAttribute("user", user);
+        return "student/profile";
+    }
+
+    @PostMapping("/profile/update")
+    public String updateProfile(@ModelAttribute User user, Principal principal) {
+        userService.updateProfile(user);
+        // If email changed, we might need to re-login, but for now just redirect
+        return "redirect:/student/profile?updated";
     }
 }

@@ -1,91 +1,105 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Student Life | FashionHub</title>
+    <title>Student Life | FashionHub Institute</title>
     <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
     <style>
-        .life-hero {
-            padding: 8rem 10% 4rem;
-            text-align: center;
-            background: #fff;
-            margin-top: var(--nav-height);
-        }
-        .culture-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            padding: 4rem 10%;
-        }
-        .culture-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: 0.3s;
-        }
-        .culture-card:hover { transform: translateY(-10px); }
-        .culture-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
-        .campus-video {
-            width: 100%;
-            height: 500px;
-            background: #000 url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80') center/cover;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 4rem;
-        }
+        .life-hero { height: 60vh; background: url('https://images.unsplash.com/photo-1523240715639-99a8080ff184?auto=format&fit=crop&q=80') center/cover; position: relative; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .life-hero::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+        .life-hero-content { position: relative; z-index: 1; }
+        .life-hero h1 { font-size: 4rem; font-family: 'Montserrat', sans-serif; font-weight: 900; margin-bottom: 1rem; }
+        
+        .campus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem; padding: 8rem 10%; align-items: center; }
+        .campus-info h2 { font-size: 2.8rem; font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--dark); margin-bottom: 2rem; }
+        .campus-info p { font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .facility-strip { background: #f8fafc; padding: 6rem 10%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .facility-item i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; display: block; }
+        .facility-item h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; margin-bottom: 0.5rem; }
+        
+        .event-card { position: relative; border-radius: 20px; overflow: hidden; height: 400px; box-shadow: var(--shadow); transition: 0.4s; }
+        .event-card:hover { transform: translateY(-10px); }
+        .event-img { width: 100%; height: 100%; object-fit: cover; }
+        .event-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 2.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.9)); color: white; }
     </style>
 </head>
-<body style="background: var(--gray-bg);">
+<body>
     <div th:replace="~{fragments/layout :: navbar}"></div>
 
     <section class="life-hero">
-        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3rem; margin-bottom: 1rem;">Life Beyond the <span class="highlight">Studio</span></h1>
-        <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto; line-height: 1.8;">At FashionHub, education is more than just classes. It's about a community of creative thinkers, industry events, and vibrant campus culture.</p>
+        <div class="life-hero-content">
+            <h1>Experience <span>Campus Life</span></h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">More than just design — a journey of self-discovery and community.</p>
+        </div>
     </section>
 
-    <div style="width: 80%; margin: 0 auto 4rem; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow-lg); height: 500px; position: relative; background: #eee;">
-        <img src="/images/fashion.png" 
-             style="width: 100%; height: 100%; object-fit: cover;" 
-             alt="Vibrant Campus Life">
-        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%); display: flex; align-items: flex-end; padding: 4rem;">
-            <div>
-                <h2 style="color: white; font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">Campus Culture</h2>
-                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; max-width: 600px;">Where creativity meets collaboration in every corner of our studios.</p>
+    <section class="campus-grid">
+        <div class="campus-image" style="position: relative;">
+            <img src="https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&q=80" alt="Campus" style="width: 100%; border-radius: 30px; box-shadow: 0 40px 80px rgba(0,0,0,0.1);">
+            <div style="position: absolute; bottom: -30px; right: -30px; background: var(--primary); color: white; padding: 2rem; border-radius: 20px; font-weight: 800; font-size: 1.5rem;">EST. 1998</div>
+        </div>
+        <div class="campus-info">
+            <h2>Our Vibrant Culture</h2>
+            <p>At FashionHub, learning extends beyond the four walls of a classroom. Our campus is a melting pot of creativity, diversity, and innovation where students from all across the globe come together to redefine design.</p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> 24/7 Access to Design Labs</li>
+                <li style="margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> Industry Mentorship Programs</li>
+                <li style="margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--primary); margin-right: 15px;"></i> International Student Exchange</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="facility-strip">
+        <div class="facility-item">
+            <i class="fas fa-cut"></i>
+            <h4>High-Tech Studios</h4>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Equipped with industrial-grade machinery and smart design tools.</p>
+        </div>
+        <div class="facility-item">
+            <i class="fas fa-book-reader"></i>
+            <h4>Design Library</h4>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Access to 50,000+ fashion archives and trend reports.</p>
+        </div>
+        <div class="facility-item">
+            <i class="fas fa-coffee"></i>
+            <h4>Social Hub</h4>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Modern cafe and open-air zones for creative networking.</p>
+        </div>
+        <div class="facility-item">
+            <i class="fas fa-laptop-code"></i>
+            <h4>VFX Lab</h4>
+            <p style="font-size: 0.9rem; opacity: 0.7;">Dedicated high-performance workstations for 3D & Animation.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 class="section-title">Annual Highlights</h2>
+            <p style="color: var(--text-muted);">Events that define the FashionHub experience</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; padding: 0 10%;">
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80" class="event-img" alt="Fashion Show">
+                <div class="event-overlay">
+                    <h4>The Grand Finale</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">Our annual fashion showcase featuring 500+ student designs.</p>
+                </div>
             </div>
-        </div>
-    </div>
-
-
-
-
-    <div class="culture-grid">
-        <div class="culture-card">
-            <i class="fas fa-palette"></i>
-            <h3 style="margin-bottom: 1rem;">Creative Clubs</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">From photography to sustainable design, join clubs that resonate with your passion.</p>
-        </div>
-        <div class="culture-card">
-            <i class="fas fa-bolt"></i>
-            <h3 style="margin-bottom: 1rem;">Design Jams</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">Participate in 24-hour design marathons and hackathons hosted by industry mentors.</p>
-        </div>
-        <div class="culture-card">
-            <i class="fas fa-globe"></i>
-            <h3 style="margin-bottom: 1rem;">Annual Fashion Show</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">The iconic "FashionHub Showcase" where students present their final year collections.</p>
-        </div>
-    </div>
-
-    <section class="section-padding" style="padding-top: 0;">
-        <h2 class="section-title">Campus Gallery</h2>
-        <div class="gallery-grid">
-            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80')"></div>
-            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80')"></div>
-            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&q=80')"></div>
-            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1523240715632-6784ef2dd05e?auto=format&fit=crop&q=80')"></div>
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80" class="event-img" alt="Workshop">
+                <div class="event-overlay">
+                    <h4>Masterclass Week</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">Interact with international designers and industry icons.</p>
+                </div>
+            </div>
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" class="event-img" alt="Campus Event">
+                <div class="event-overlay">
+                    <h4>Cultural Carnival</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.8;">A week of art, music, and diverse culinary experiences.</p>
+                </div>
+            </div>
         </div>
     </section>
 

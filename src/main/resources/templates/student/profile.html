@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Profile | FashionHub</title>
+    <th:block th:replace="~{fragments/layout :: header-links}"></th:block>
+</head>
+<body>
+
+    <div th:replace="~{fragments/layout :: navbar}"></div>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="logo" style="justify-content: center;">
+                <span class="brand-fashion" style="color: white;">F</span>
+                <span class="brand-hub">H</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="/student/dashboard"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="/student/profile" class="active"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+                <li><a href="/fashion"><i class="fas fa-search"></i> Find Courses</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="dashboard-content">
+            <header class="content-header">
+                <div>
+                    <h1 style="font-family: 'Montserrat', sans-serif; font-size: 1.8rem;">Profile Settings</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Manage your account information and security.</p>
+                </div>
+            </header>
+
+            <div th:if="${param.updated}" style="background: #ecfdf5; color: #059669; padding: 1rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid #10b981; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-check-circle"></i>
+                <span>Your profile has been updated successfully!</span>
+            </div>
+
+            <section style="max-width: 600px; background: white; padding: 2.5rem; border-radius: 20px; box-shadow: var(--shadow);">
+                <form th:action="@{/student/profile/update}" th:object="${user}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-main);">Full Name</label>
+                        <input type="text" th:field="*{name}" style="width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; transition: 0.3s; outline: none;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-main);">Email Address</label>
+                        <input type="email" th:field="*{email}" style="width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; transition: 0.3s; outline: none;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-main);">New Password (leave blank to keep current)</label>
+                        <input type="password" name="password" placeholder="••••••••" style="width: 100%; padding: 0.8rem 1.2rem; border: 2px solid var(--border); border-radius: 10px; font-size: 1rem; transition: 0.3s; outline: none;" onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem; font-weight: 700;">Save Changes</button>
+                </form>
+            </section>
+        </main>
+
+    </div>
+
+</body>
+</html>

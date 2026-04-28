@@ -34,6 +34,10 @@ public class CourseService {
         return courseRepository.findById(id).orElse(null);
     }
 
+    public Course getCourseByName(String name) {
+        return courseRepository.findByName(name).orElse(null);
+    }
+
     public List<Course> searchCourses(String query) {
         if (query == null || query.trim().isEmpty()) return List.of();
         // Replace spaces with % to allow partial matches like "Fashion Design" matching "Fashion and Apparel Design"

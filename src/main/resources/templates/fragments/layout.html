@@ -31,22 +31,64 @@
                 <li class="nav-item">
                     <a href="#" class="nav-link">Programs <i class="fas fa-chevron-down"></i></a>
                     <div class="dropdown-menu">
-                        <a href="/programs/ug" class="dropdown-link">Undergraduate (UG)</a>
-                        <a href="/programs/pg" class="dropdown-link">Postgraduate (PG)</a>
-                        <a href="/programs/diploma" class="dropdown-link">Diploma Programs</a>
+                        <div class="dropdown-submenu">
+                            <a href="#" class="dropdown-link">Courses Offered <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu submenu-content">
+                                <a th:href="@{/courses/view(name='Fashion Designing')}" class="dropdown-link">Fashion Designing</a>
+                                <a th:href="@{/courses/view(name='Jewellery Designing')}" class="dropdown-link">Jewellery Designing</a>
+                                <a th:href="@{/courses/view(name='Interior Designing')}" class="dropdown-link">Interior Designing</a>
+                                <a th:href="@{/courses/view(name='Photography')}" class="dropdown-link">Photography</a>
+                                <a th:href="@{/courses/view(name='Shoe Designing')}" class="dropdown-link">Shoe Designing</a>
+                                <a th:href="@{/courses/view(name='Beauty and Grooming')}" class="dropdown-link">Beauty and Grooming</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-submenu">
+                            <a href="#" class="dropdown-link">Diploma Programs <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu submenu-content multi-column-menu">
+                                <a th:href="@{/courses/view(name='Diploma in Fashion Designing')}" class="dropdown-link">Diploma in Fashion Designing</a>
+                                <a th:href="@{/courses/view(name='Diploma in Apparel Technology')}" class="dropdown-link">Diploma in Apparel Technology</a>
+                                <a th:href="@{/courses/view(name='Diploma in Textile Designing')}" class="dropdown-link">Diploma in Textile Designing</a>
+                                <a th:href="@{/courses/view(name='Diploma in Boutique Management')}" class="dropdown-link">Diploma in Boutique Management</a>
+                                <a th:href="@{/courses/view(name='Diploma in Cosmetology')}" class="dropdown-link">Diploma in Cosmetology</a>
+                                <a th:href="@{/courses/view(name='Diploma in Professional Makeup Artistry')}" class="dropdown-link">Diploma in Professional Makeup Artistry</a>
+                                <a th:href="@{/courses/view(name='Diploma in Nail Technology')}" class="dropdown-link">Diploma in Nail Technology</a>
+                                <a th:href="@{/courses/view(name='Diploma in Hair Styling & Hair Design')}" class="dropdown-link">Diploma in Hair Styling & Hair Design</a>
+                                <a th:href="@{/courses/view(name='Diploma in Jewellery Designing')}" class="dropdown-link">Diploma in Jewellery Designing</a>
+                                <a th:href="@{/courses/view(name='Diploma in Gemology (stones, diamonds, etc.)')}" class="dropdown-link">Diploma in Gemology (stones, diamonds, etc.)</a>
+                                <a th:href="@{/courses/view(name='Diploma in Fashion Photography')}" class="dropdown-link">Diploma in Fashion Photography</a>
+                                <a th:href="@{/courses/view(name='Diploma in Shoe Designing')}" class="dropdown-link">Diploma in Shoe Designing</a>
+                                <a th:href="@{/courses/view(name='Diploma in Sustainable Fashion')}" class="dropdown-link">Diploma in Sustainable Fashion</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-submenu">
+                            <a href="#" class="dropdown-link">Undergraduate (UG) <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu submenu-content multi-column-menu">
+                                <a th:href="@{/courses/view(name='Bachelor of Fashion Design (B.Des / B.Sc Fashion Design)')}" class="dropdown-link">Bachelor of Fashion Design (B.Des / B.Sc Fashion Design)</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Textile Design')}" class="dropdown-link">Bachelor of Textile Design</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Apparel Design & Production')}" class="dropdown-link">Bachelor of Apparel Design & Production</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Fashion Technology')}" class="dropdown-link">Bachelor of Fashion Technology</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Cosmetology')}" class="dropdown-link">Bachelor of Cosmetology</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Beauty & Wellness')}" class="dropdown-link">Bachelor of Beauty & Wellness</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Hair, Makeup & Prosthetics')}" class="dropdown-link">Bachelor of Hair, Makeup & Prosthetics</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Jewellery Design')}" class="dropdown-link">Bachelor of Jewellery Design</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Accessory Design')}" class="dropdown-link">Bachelor of Accessory Design</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Footwear Design')}" class="dropdown-link">Bachelor of Footwear Design</a>
+                                <a th:href="@{/courses/view(name='Bachelor of Sustainable Fashion')}" class="dropdown-link">Bachelor of Sustainable Fashion</a>
+                            </div>
+                        </div>
+                        <div class="dropdown-submenu">
+                            <a href="#" class="dropdown-link">Short Term Courses <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 0.7rem;"></i></a>
+                            <div class="dropdown-menu submenu-content">
+                                <a th:href="@{/courses/view(name='Embroidery Designing')}" class="dropdown-link">Embroidery Designing</a>
+                                <a th:href="@{/courses/view(name='Crochet Designing')}" class="dropdown-link">Crochet Designing</a>
+                                <a th:href="@{/courses/view(name='Nail Art Courses')}" class="dropdown-link">Nail Art Courses</a>
+                                <a th:href="@{/courses/view(name='Fabric Painting')}" class="dropdown-link">Fabric Painting</a>
+                            </div>
+                        </div>
                     </div>
                 </li>
 
-                <!-- Courses Dropdown -->
-                <li class="nav-item">
-                    <a href="#" class="nav-link">Courses <i class="fas fa-chevron-down"></i></a>
-                    <div class="dropdown-menu">
-                        <a href="/fashion" class="dropdown-link">Fashion Design</a>
-                        <a href="/jewellery" class="dropdown-link">Jewellery Design</a>
-                        <a href="/animation" class="dropdown-link">Animation & VFX</a>
-                        <a href="/interior" class="dropdown-link">Interior Design</a>
-                    </div>
-                </li>
+
 
                 <!-- Portfolio Dropdown -->
                 <li class="nav-item">
@@ -102,8 +144,8 @@
         </div>
     </nav>
 
-    <footer th:fragment="footer" class="premium-footer" style="background: var(--dark); color: white; padding: 6rem 5% 2rem; margin-top: 5rem;">
-        <div class="footer-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4rem; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem;">
+    <footer th:fragment="footer" class="premium-footer">
+        <div class="footer-grid">
             <div class="footer-brand">
                 <a href="/" class="logo">
                     <span class="brand-fashion" style="color: white; font-size: 1.8rem;">FASHION</span>
@@ -152,4 +194,5 @@
     </footer>
 
 </body>
+
 </html>

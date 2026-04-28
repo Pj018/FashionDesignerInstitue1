@@ -172,6 +172,39 @@ body {
     padding-left: 1.8rem;
 }
 
+/* ─── NESTED DROPDOWN ─── */
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu .submenu-content {
+    top: -0.8rem;
+    left: 100%;
+    transform: translateX(10px);
+}
+
+.dropdown-submenu:hover > .submenu-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.multi-column-menu {
+    display: grid;
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    gap: 0 0.5rem;
+    width: max-content;
+    padding: 0.8rem;
+    min-width: 500px;
+}
+
+.multi-column-menu .dropdown-link {
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+}
+
 /* ─── RIGHT ACTIONS ─── */
 .nav-actions {
     display: flex;
@@ -593,8 +626,12 @@ body {
 }
 
 .course-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
+}
+
+.course-card:hover .course-img {
+    transform: scale(1.1);
 }
 
 .course-img {
@@ -602,6 +639,21 @@ body {
     background-size: cover;
     background-position: center;
     border-bottom: 1px solid var(--border);
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ════════════════════════════════════════════
+   SCROLL REVEAL SYSTEM
+   ════════════════════════════════════════════ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .course-body {
@@ -675,6 +727,7 @@ body {
 }
 
 .gallery-item {
+    display: block;
     height: 280px;
     background-size: cover;
     background-position: center;
@@ -704,30 +757,99 @@ body {
 }
 
 /* ════════════════════════════════════════════
-   TESTIMONIALS
+   TESTIMONIAL SCROLLER (INFINITE)
    ════════════════════════════════════════════ */
 .testimonial-section {
-    background: var(--gray-bg);
-    padding: 6rem 5%;
-    text-align: center;
+    background: #f8fafc;
+    padding: 6rem 0;
+    overflow: hidden;
+    position: relative;
 }
 
-.testimonial-quote {
-    font-size: 1.3rem;
-    font-style: italic;
-    max-width: 750px;
-    margin: 0 auto;
-    color: var(--text-muted);
-    line-height: 1.8;
+.testimonial-track {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    animation: scrollTestimonials 40s linear infinite;
+    padding: 2rem 0;
 }
 
-.testimonial-author {
-    margin-top: 2rem;
-    font-weight: 800;
-    font-style: normal;
+.testimonial-track:hover {
+    animation-play-state: paused;
+}
+
+@keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 1rem)); }
+}
+
+.testimonial-card {
+    background: white;
+    width: 450px;
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: 0.3s;
+}
+
+.testimonial-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.testimonial-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+}
+
+.user-meta h4 {
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--dark);
-    font-size: 0.9rem;
-    letter-spacing: 1px;
+    margin: 0;
+}
+
+.user-meta span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stars {
+    color: #fbbf24;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.testimonial-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #475569;
+    font-style: italic;
+    position: relative;
+}
+
+.testimonial-card p::before {
+    content: '"';
+    font-size: 3rem;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    opacity: 0.1;
+    font-family: serif;
 }
 
 /* ════════════════════════════════════════════
@@ -858,13 +980,18 @@ body {
 .premium-footer {
     background: var(--dark);
     color: white;
-    padding: 5rem 5% 2.5rem;
+    padding: 6rem 5% 2rem;
+    margin-top: 5rem;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 4rem;
     margin-bottom: 3rem;
 }
 
@@ -971,8 +1098,64 @@ body {
    RESPONSIVE — TABLET LANDSCAPE (1100px)
    ════════════════════════════════════════════ */
 @media (max-width: 1100px) {
-    .nav-menu { display: none; }
-    .mobile-toggle { display: block; }
+    /* Navbar Mobile Menu */
+    .nav-menu {
+        position: fixed;
+        top: var(--nav-height);
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - var(--nav-height));
+        background: white;
+        flex-direction: column;
+        padding: 2rem;
+        gap: 0.5rem;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+        display: flex;
+        z-index: 1999;
+        box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+    }
+    .nav-menu.mobile-active {
+        left: 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        height: auto;
+    }
+    .nav-link {
+        width: 100%;
+        justify-content: space-between;
+        padding: 1rem;
+        font-size: 1.1rem;
+        border-bottom: 1px solid var(--border);
+    }
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        padding: 0;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        background: var(--gray-bg);
+        margin-top: 0.5rem;
+        border-radius: 8px;
+    }
+    .nav-item:hover .dropdown-menu,
+    .nav-item:focus-within .dropdown-menu,
+    .nav-item.active .dropdown-menu {
+        display: block;
+    }
+
+    .mobile-toggle { 
+        display: block; 
+        margin-left: 1rem;
+    }
 
     .course-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -986,12 +1169,47 @@ body {
     .gallery-item {
         height: 240px;
     }
+    
+    .hero-carousel { 
+        min-height: 500px; 
+        height: 60vh; 
+    }
+    .carousel-content h1 { 
+        font-size: 3.5rem; 
+    }
 }
 
 /* ════════════════════════════════════════════
    RESPONSIVE — TABLET PORTRAIT (768px)
    ════════════════════════════════════════════ */
 @media (max-width: 768px) {
+    /* Navbar Actions adjustments */
+    .nav-actions .login-link {
+        display: none;
+    }
+    .nav-actions .apply-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    /* Carousel */
+    .hero-carousel { 
+        min-height: 400px; 
+        height: 50vh; 
+    }
+    .carousel-content h1 { 
+        font-size: 2.8rem; 
+    }
+    .carousel-content p { 
+        font-size: 1rem; 
+    }
+    .carousel-btn { 
+        width: 45px; 
+        height: 45px; 
+        font-size: 1rem; 
+    }
+    
+    /* Legacy Hero Support */
     .hero {
         min-height: 70vh;
         padding: 3rem 5%;
@@ -1014,6 +1232,26 @@ body {
     .hero-btns {
         flex-direction: column;
         align-items: center;
+    }
+
+    /* Integrated Search Strip */
+    .integrated-search {
+        flex-direction: column;
+        border-radius: 16px;
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .integrated-search i.search-icon { 
+        display: none; 
+    }
+    .integrated-search input {
+        width: 100%;
+        padding: 0.5rem;
+        text-align: center;
+    }
+    .integrated-search button {
+        width: 100%;
+        border-radius: 12px;
     }
 
     .course-grid {
@@ -1095,17 +1333,34 @@ body {
    RESPONSIVE — MOBILE (480px)
    ════════════════════════════════════════════ */
 @media (max-width: 480px) {
+    .nav-container { padding: 0 5%; }
+    .logo { font-size: 1.2rem; }
+
+    .hero-carousel { 
+        min-height: 350px; 
+        height: 40vh; 
+    }
+    .carousel-content h1 { 
+        font-size: 2rem; 
+        letter-spacing: -1px; 
+    }
+    .carousel-content p { 
+        font-size: 0.9rem; 
+        margin-bottom: 1.5rem; 
+    }
+    .btn-hero-primary { 
+        padding: 0.7rem 1.5rem; 
+        font-size: 0.8rem; 
+    }
+    .carousel-btn { 
+        display: none; 
+    } /* Hide arrows on small mobile */
+
     .hero {
         min-height: 60vh;
         padding: 2.5rem 4%;
     }
-    .hero-content h1 {
-        font-size: 1.9rem;
-    }
-    .hero-content p {
-        font-size: 0.95rem;
-    }
-
+    
     .course-grid {
         grid-template-columns: 1fr;
         gap: 1.2rem;
@@ -1157,6 +1412,9 @@ body {
 
     .footer-grid {
         gap: 1.5rem;
+    }
+    .footer-brand .logo span { 
+        font-size: 1.5rem !important; 
     }
 
     .testimonial-section {

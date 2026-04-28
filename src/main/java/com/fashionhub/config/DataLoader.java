@@ -23,12 +23,14 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        // ALWAYS clear courses and enrollments on startup for a fresh slate
+        System.out.println(">>> Clearing all courses and enrollments from the database...");
+        courseRepository.deleteAll();
+        
         if (userRepository.findByEmail("admin@fashionhub.com").isEmpty()) {
-            // Clean slate for fresh setup
-            courseRepository.deleteAll();
             userRepository.deleteAll();
             
-            // 1. Create Users
+            // 1. Create Default Users (Keep these for access)
             User admin = new User();
             admin.setName("Super Admin");
             admin.setEmail("admin@fashionhub.com");
@@ -43,37 +45,26 @@ public class DataLoader implements CommandLineRunner {
             instructor.setRole("ROLE_INSTRUCTOR");
             userRepository.save(instructor);
 
-            // 2. Create Courses with Category-specific High-Res Images
+            System.out.println(">>> Default Users Created (Admin & Instructor).");
+
+            // 2. Seed key courses matching the Navigation Bar exactly
+            saveCourse("Diploma in Fashion Designing", "Fashion Designing", "DIPLOMA", "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80", "1 Year", 95000.0, instructor, 
+                "A comprehensive one-year program covering garment construction, fashion illustration, and textile science.");
             
-            // FASHION
-            saveCourse("BSc. in Fashion and Apparel Design", "Fashion", "UG", "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80", "3 Years", 185000.0, instructor, 
-                "JD Institute offers a BSc. in Fashion and Apparel Design affiliated with Bengaluru City University. This program provides a foundation in fashion design through an exploratory curriculum, delving into fabric science, garment construction, and AI-driven design processes.");
-            
-            saveCourse("MSc. in Fashion Communication", "Fashion", "PG", "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80", "2 Years", 210000.0, instructor,
-                "An advanced postgraduate program focusing on fashion journalism, PR, and digital media marketing for the global fashion capitals.");
-            
-            saveCourse("Fast Track Fashion Design", "Fashion", "DIPLOMA", "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80", "1 Year", 95000.0, instructor,
-                "Intensive professional diploma for quick entry into the fashion industry with a focus on practical portfolio development.");
+            saveCourse("Fashion Designing", "Fashion Designing", "BASIC", "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80", "6 Months", 45000.0, instructor,
+                "Foundation course for beginners in the world of fashion.");
 
-            // JEWELLERY
-            saveCourse("B.Des in Jewellery Design", "Jewellery", "UG", "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80", "4 Years", 175000.0, instructor, "Master the art of precious metal working and gemstone setting.");
-            saveCourse("3D Jewellery Rendering", "Jewellery", "PG", "https://images.unsplash.com/photo-1515562141207-7a88be7ce338?auto=format&fit=crop&q=80", "2 Years", 220000.0, instructor, "Advanced CAD design for modern jewellery designers.");
-            saveCourse("Diamond Grading", "Jewellery", "DIPLOMA", "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&q=80", "6 Months", 45000.0, instructor, "Professional certification in diamond analysis and valuation.");
-            
-            // ANIMATION
-            saveCourse("B.Des in Animation & VFX", "Animation", "UG", "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80", "4 Years", 165000.0, instructor, "Become a visual storyteller in the world of high-end animation.");
-            saveCourse("3D Character Sculpting", "Animation", "PG", "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80", "2 Years", 195000.0, instructor, "Advanced digital sculpting with industry-standard tools.");
-            saveCourse("CGI for Cinema", "Animation", "DIPLOMA", "https://images.unsplash.com/photo-1551269901-5c5e14c25df7?auto=format&fit=crop&q=80", "1 Year", 85000.0, instructor, "Master the visual effects used in modern Hollywood cinema.");
+            saveCourse("Jewellery Designing", "Jewellery Designing", "BASIC", "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80", "6 Months", 55000.0, instructor,
+                "Master the fundamentals of precious metal design.");
 
-            // INTERIOR
-            saveCourse("B.Sc in Interior Architecture", "Interior", "UG", "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80", "3 Years", 160000.0, instructor, "Designing spaces that inspire and empower.");
-            saveCourse("M.Des in spatial Design", "Interior", "PG", "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80", "2 Years", 240000.0, instructor, "Conceptualizing the future of urban and spatial living environments.");
-            saveCourse("Interior Styling", "Interior", "DIPLOMA", "https://images.unsplash.com/photo-1565538810643-95bdb8104517?auto=format&fit=crop&q=80", "6 Months", 40000.0, instructor, "The art of transforming spaces through textiles and lighting.");
+            saveCourse("Interior Designing", "Interior Designing", "BASIC", "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80", "6 Months", 65000.0, instructor,
+                "Conceptualize and create stunning residential spaces.");
 
-            saveCourse("Masterclass in Couture", "Fashion", "PG", "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80", "12 Months", 240000.0, instructor, "Comprehensive professional program designed by industry experts to master Masterclass in Couture in the Fashion domain.");
+            saveCourse("Bachelor of Fashion Design (B.Des / B.Sc Fashion Design)", "Fashion Designing", "UG", "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80", "3 Years", 280000.0, instructor,
+                "Our flagship undergraduate degree program for future fashion leaders.");
 
-            System.out.println(">>> Database Reset & Seeded with 13 High-Res Programs!");
-
+            System.out.println(">>> All sample courses have been removed as requested.");
+            System.out.println(">>> Key Navigation Courses Seeded (Fashion, Jewellery, Interior, Diploma).");
         }
     }
 

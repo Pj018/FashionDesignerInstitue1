@@ -12,6 +12,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     List<Course> findByInstructor(User instructor);
     List<Course> findByNameContainingIgnoreCase(String name);
     List<Course> findByLevel(String level);
+    java.util.Optional<Course> findByName(String name);
 
     @Query("SELECT c FROM Course c WHERE " +
            "LOWER(c.name) LIKE LOWER(CONCAT('%',:query,'%')) OR " +
